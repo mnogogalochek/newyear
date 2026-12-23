@@ -18,7 +18,7 @@ body{background:var(--night) url(fon.jpg) center 62%/cover no-repeat fixed;color
 @media (max-aspect-ratio:4/5){body{background-image:url(fon-telefon.jpg);background-position:center bottom}}
 #zima{position:fixed;z-index:0;inset:0;width:100%;height:100%;pointer-events:none}
 main{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(76px,12vh,130px) 20px 0;text-shadow:0 1px 14px rgba(20,14,56,.75)}
-h1{font:800 clamp(30px,5.2vw,62px)/1.08 Unbounded,Nunito,sans-serif;letter-spacing:-.02em;margin:0;max-width:14em;text-wrap:balance}
+h1{font:800 clamp(30px,4.5vw,58px)/1.08 Unbounded,Nunito,sans-serif;letter-spacing:-.02em;margin:0;max-width:14em;text-wrap:balance}
 .lead{margin:16px 0 26px;max-width:33em;font-size:clamp(16px,1.5vw,20px);color:var(--snow);text-wrap:pretty}
 .btn{display:inline-flex;align-items:center;gap:12px;min-height:58px;padding:10px 30px;border-radius:999px;background:linear-gradient(var(--lamp),var(--lamp2));color:#33200a;font:800 19px/1.2 Nunito,sans-serif;text-decoration:none;text-shadow:none;box-shadow:0 0 0 5px rgba(255,190,80,.22),0 10px 38px rgba(255,170,50,.5);transition:transform .15s,box-shadow .15s}
 .btn:hover{transform:translateY(-2px);box-shadow:0 0 0 8px rgba(255,190,80,.26),0 14px 46px rgba(255,170,50,.65)}
@@ -29,7 +29,14 @@ a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:4px;b
 .links a,.links button{min-height:44px;display:inline-flex;align-items:center;background:none;border:0;padding:0;color:var(--snow);font:inherit;cursor:pointer;text-shadow:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:rgba(255,198,92,.8)}
 .links a:hover,.links button:hover{color:var(--lamp)}
 html.is-android .pc:not(.android),html.is-ios .pc,html.is-pc .android:not(.pc),html.is-ios .android,html:not(.is-ios) .ios{display:none!important}
-.btn.ios{margin-top:26px}
+.btn.ios{margin-top:22px}
+.two{display:flex;flex-wrap:wrap;justify-content:center;gap:18px 34px}
+.two .size{margin-top:12px;color:var(--snow)}
+.links{padding:2px 24px;border-radius:26px;background:rgba(24,18,62,.62)}
+.is-ios .links{display:none}
+.btn.quiet{background:rgba(38,30,92,.72);color:var(--snow);box-shadow:inset 0 0 0 2px rgba(238,243,255,.75)}
+.btn.quiet:hover{background:rgba(58,47,125,.9);box-shadow:inset 0 0 0 2px #fff}
+@media (max-height:640px){main{padding-top:64px}.lead{margin:10px 0 16px}}
 dialog{border:0;border-radius:24px;padding:28px 30px;max-width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow:auto;background:#f3f6ff;color:#241d4d;text-align:left}
 dialog::backdrop{background:rgba(16,11,44,.72)}
 dialog h2{font:800 23px/1.2 Unbounded,Nunito,sans-serif;margin:0 0 14px}
@@ -45,36 +52,43 @@ document.documentElement.className = /Android/i.test(ua) ? "is-android" : /iPhon
 <body>
 <main>
   <h1><span class="pc">Снег и гирлянда на твоём рабочем столе</span><span class="android">Снег и гирлянда на твоём телефоне</span><span class="ios">Зимняя деревня на твоём телефоне</span></h1>
-  <p class="lead pc">Снег идёт под окнами программ и ничего не закрывает. Сугробы растут, пока открыт рабочий стол. А в приложении над деревней взлетает салют.</p>
-  <p class="lead android">Живые обои: идёт снег, мигает гирлянда, снизу растут сугробы. А нажмёшь на небо в приложении, и взлетит салют.</p>
-  <a class="btn pc" href="ZimniyStol.exe" download data-guide>Скачать для Windows</a>
+  <p class="lead pc">Снег идёт под окнами программ и ничего не закрывает. Сугробы растут, пока открыт рабочий стол. Бесплатно, для Windows 10 и 11.</p>
+  <p class="lead android">Живые обои: идёт снег, мигает гирлянда, снизу растут сугробы. А нажмёшь на небо, и взлетит салют.</p>
+  <div class="two pc">
+    <div><a class="btn" href="ZimniyStol.exe" download data-guide>Скачать с салютом</a><p class="size">Снег, гирлянда, салют<br>и картинки с деревней и домиком</p></div>
+    <div><a class="btn quiet" href="SnegIGirlyanda.exe" download data-guide>На свои обои, без салюта</a><p class="size">Только снег, гирлянда и сугробы<br>на твоей картинке</p></div>
+  </div>
   <a class="btn android" href="ZimnyayaDerevnya.apk" download data-guide>Скачать на Android</a>
-  <a class="btn ios" href="derevnya-telefon.jpg" download>Скачать обои для iPhone</a>
-  <p class="size pc">Бесплатно, 18 МБ, Windows 10 и 11</p>
-  <p class="size android">Живые обои, бесплатно, меньше 1 МБ, Android 5 и новее</p>
+  <a class="btn ios" href="derevnya-telefon.jpg" download>Скачать «Деревню»</a>
+  <a class="btn quiet ios" href="domik-telefon.jpg" download>Скачать «Домик»</a>
+  <p class="size android">Деревня, домик или твоё фото, с салютом или без. Бесплатно, 1,3 МБ, Android 5 и новее</p>
   <p class="size ios">На iPhone работает только картинка. Снег и салют есть для Android и Windows</p>
   <div class="links">
-    <button type="button" class="pc android" id="help">Как включить салют</button>
-    <a class="pc" href="ZimnyayaDerevnya.apk" download>Версия для Android</a>
-    <a class="android" href="derevnya-telefon.jpg" download>Просто картинка</a>
+    <button type="button" class="pc android" id="help">Как установить</button>
+    <a class="pc" href="derevnya-komputer.jpg" download>Обои «Деревня»</a>
+    <a class="pc" href="domik-komputer.jpg" download>Обои «Домик»</a>
+    <a class="pc" href="ZimnyayaDerevnya.apk" download>Для Android</a>
+    <a class="android" href="derevnya-telefon.jpg" download>Картинка «Деревня»</a>
+    <a class="android" href="domik-telefon.jpg" download>Картинка «Домик»</a>
   </div>
 </main>
 <canvas id="zima" aria-hidden="true"></canvas>
 <dialog id="how" aria-labelledby="howt">
-  <h2 id="howt">Как включить салют</h2>
+  <h2 id="howt">Как установить</h2>
   <ol class="pc">
     <li>Дождись, пока файл скачается. Если браузер спросит, что с ним делать, нажми стрелку загрузок справа вверху и выбери «Сохранить».</li>
     <li>Открой файл <b>один раз</b> и подожди до 20 секунд.</li>
     <li>Windows и браузер могут предупредить о неизвестном издателе: у программы нет платной подписи. Если доверяешь ей, нажми «Подробнее», потом «Выполнить в любом случае».</li>
-    <li>Программа спросит, поставить ли картинку с деревней и включаться ли вместе с Windows. Прежние обои она запомнит.</li>
-    <li>Нажми <kbd>Ctrl</kbd> + <kbd>1</kbd> + <kbd>2</kbd>, и взлетит салют. Иногда он взлетает и сам.</li>
-    <li>Чтобы вернуть свои обои или выключить снег, нажми на значок со снежинкой возле часов.</li>
+    <li>Программа спросит, что включить. Прежние обои она запомнит, а версия «На свои обои» картинку вообще не меняет.</li>
+    <li>Нажми <kbd>Ctrl</kbd> + <kbd>1</kbd> + <kbd>2</kbd>, и взлетит салют (в версии с салютом). Иногда он взлетает и сам.</li>
+    <li>Сменить картинку, вернуть свои обои, включить или выключить салют и снег можно через значок со снежинкой возле часов.</li>
   </ol>
   <ol class="android">
     <li>Дождись, пока файл скачается, и открой его.</li>
     <li>Телефон спросит, можно ли ставить приложения из браузера: оно не из Google Play. Если доверяешь ему, разреши и вернись назад.</li>
     <li>Нажми «Установить», потом «Открыть».</li>
-    <li>Нажми на небо, и взлетит салют. Кнопка «Поставить живые обои» перенесёт деревню на главный экран.</li>
+    <li>Выбери «Деревня», «Домик» или «Моё фото». Если салют не нужен, выключи его.</li>
+    <li>Нажми «Поставить живые обои».</li>
     <li>Чтобы вернуть свои обои, выбери их в настройках телефона. Разрешение для браузера потом можно выключить.</li>
   </ol>
   <button type="button" id="close">Понятно</button>
