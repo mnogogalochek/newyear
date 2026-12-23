@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Зимний рабочий стол: снег, гирлянда и салют</title>
+<meta name="description" content="Программа для Windows: на рабочем столе идёт снег, горит гирлянда, растут сугробы и взрывается салют.">
+<meta name="theme-color" content="#2b2350">
+<link rel="icon" href="ikonka.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;800&family=Unbounded:wght@600;800&display=swap" rel="stylesheet">
+<style>
+:root{--night:#1d1840;--snow:#eef3ff;--dim:#cfd6f5;--lamp:#ffc65c;--lamp2:#ffb02e}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--night) url(fon.jpg) center 62%/cover no-repeat fixed;color:var(--snow);font:600 17px/1.5 Nunito,system-ui,sans-serif;overflow:hidden}
+@media (max-aspect-ratio:4/5){body{background-image:url(fon-telefon.jpg);background-position:center bottom}}
+#zima{position:fixed;z-index:0;inset:0;width:100%;height:100%;pointer-events:none}
+main{position:relative;z-index:1;height:100%;display:flex;flex-direction:column;align-items:center;text-align:center;padding:clamp(76px,12vh,130px) 20px 0;text-shadow:0 1px 14px rgba(20,14,56,.75)}
+h1{font:800 clamp(30px,5.2vw,62px)/1.08 Unbounded,Nunito,sans-serif;letter-spacing:-.02em;margin:0;max-width:14em;text-wrap:balance}
+.lead{margin:16px 0 26px;max-width:33em;font-size:clamp(16px,1.5vw,20px);color:var(--snow);text-wrap:pretty}
+.btn{display:inline-flex;align-items:center;gap:12px;min-height:58px;padding:10px 30px;border-radius:999px;background:linear-gradient(var(--lamp),var(--lamp2));color:#33200a;font:800 19px/1.2 Nunito,sans-serif;text-decoration:none;text-shadow:none;box-shadow:0 0 0 5px rgba(255,190,80,.22),0 10px 38px rgba(255,170,50,.5);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 0 0 8px rgba(255,190,80,.26),0 14px 46px rgba(255,170,50,.65)}
+.btn:active{transform:none}
+a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:4px;border-radius:14px}
+.size{margin:12px 0 0;font-size:15px;color:var(--dim)}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;margin-top:14px}
+.links a,.links button{min-height:44px;display:inline-flex;align-items:center;background:none;border:0;padding:0;color:var(--snow);font:inherit;cursor:pointer;text-shadow:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:rgba(255,198,92,.8)}
+.links a:hover,.links button:hover{color:var(--lamp)}
+.phone{display:none}
+@media (pointer:coarse) and (max-width:900px){.pc,.links .pc{display:none}.phone{display:inline-flex}p.phone{display:block}}
+dialog{border:0;border-radius:24px;padding:28px 30px;max-width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow:auto;background:#f3f6ff;color:#241d4d;text-align:left}
+dialog::backdrop{background:rgba(16,11,44,.72)}
+dialog h2{font:800 23px/1.2 Unbounded,Nunito,sans-serif;margin:0 0 14px}
+dialog ol{margin:0 0 16px;padding-left:22px}dialog li{margin:7px 0}
+kbd{background:#fff;border:1px solid #b9c1e6;border-bottom-width:3px;border-radius:7px;padding:1px 8px;font:800 15px Nunito,sans-serif}
+dialog button{min-height:46px;border:0;border-radius:999px;padding:0 24px;background:#3a2f7d;color:#fff;font:800 16px Nunito,sans-serif;cursor:pointer}
+</style>
+</head>
+<body>
+<main>
+  <h1>Снег и гирлянда на твоём рабочем столе</h1>
+  <p class="lead">Снег идёт под окнами программ и ничего не закрывает. Сугробы растут, пока открыт рабочий стол. А в приложении над деревней взлетает салют.</p>
+  <a class="btn pc" href="ZimniyStol.exe" download>Скачать для Windows</a>
+  <a class="btn phone" href="derevnya-telefon.jpg" download>Скачать обои для телефона</a>
+  <p class="size pc">Бесплатно, 18 МБ, Windows 10 и 11</p>
+  <p class="size phone">Программа со снегом и салютом есть только для компьютера</p>
+  <div class="links">
+    <button type="button" id="help">Как включить салют и вернуть обои</button>
+    <a class="pc" href="derevnya-komputer.jpg" download>Обои для компьютера</a>
+    <a class="pc" href="derevnya-telefon.jpg" download>Обои для телефона</a>
+  </div>
+</main>
+<canvas id="zima" aria-hidden="true"></canvas>
+<dialog id="how" aria-labelledby="howt">
+  <h2 id="howt">Как всё включить и вернуть обратно</h2>
+  <ol>
+    <li>Скачай программу на компьютер и открой её двойным щелчком.</li>
+    <li>Windows может предупредить о неизвестном издателе: у программы нет платной подписи. Если доверяешь ей, нажми «Подробнее», потом «Выполнить в любом случае».</li>
+    <li>Программа спросит, поставить ли картинку с деревней и включаться ли вместе с Windows. Можно отказаться. Твои прежние обои она запомнит.</li>
+    <li>Нажми <kbd>Ctrl</kbd> + <kbd>1</kbd> + <kbd>2</kbd>, и взлетит салют. Иногда он взлетает и сам: чем ближе Новый год, тем чаще.</li>
+    <li>Чтобы вернуть свои обои или выключить снег, нажми на значок со снежинкой возле часов.</li>
+  </ol>
+  <button type="button" id="close">Понятно</button>
+</dialog>
+<script>
+"use strict";
+// ===== НАСТРОЙКИ =====
+const SNOW = 1;            // сколько снега (2 - вдвое больше)
+const DRIFT_MINUTES = 4;   // за сколько минут вырастают сугробы
+const DRIFT_HEIGHT = 0.2;  // высота сугробов: доля экрана
+// =====================
+const cv = document.getElementById("zima"), g = cv.getContext("2d");
+const calm = matchMedia("(prefers-reduced-motion: reduce)");
+const R = Math.random, clamp = v => Math.max(0, Math.min(1, v));
+const COLORS = [[255,66,66],[255,190,50],[70,220,105],[80,155,255],[225,95,255]];
+let W, H, D, k, flakes = [], drift, bulbs, wire, heap, t0 = performance.now(), last = t0, age = 0, redraw = 0;
+
+function sheet(w, h, draw) {
+  const c = document.createElement("canvas"); c.width = Math.ceil(w * D); c.height = Math.ceil(h * D);
+  const x = c.getContext("2d"); x.scale(D, D); draw(x); c.w = w; c.h = h; return c;
+}
+function soft(r, a) {
+  return sheet(r * 2, r * 2, x => {
+    const q = x.createRadialGradient(r, r, 0, r, r, r);
+    q.addColorStop(0, `rgba(250,252,255,${a})`); q.addColorStop(.45, `rgba(246,250,255,${a * .6})`); q.addColorStop(1, "rgba(246,250,255,0)");
+    x.fillStyle = q; x.fillRect(0, 0, r * 2, r * 2);
+  });
+}
+function fluff(r) {              // хлопок из слипшихся снежинок
+  const s = r * 2.8;
+  return sheet(s, s, x => {
+    for (let i = 0; i < 7; i++) {
+      const a = R() * 6.28, d = i ? r * (.25 + R() * .4) : 0, q = r * (i ? .3 + R() * .3 : .62);
+      const cx = s / 2 + Math.cos(a) * d, cy = s / 2 + Math.sin(a) * d * 1.15;
+      const p = x.createRadialGradient(cx, cy, 0, cx, cy, q);
+      p.addColorStop(0, "rgba(250,252,255,.9)"); p.addColorStop(.55, "rgba(240,246,255,.55)"); p.addColorStop(1, "rgba(235,242,255,0)");
+      x.fillStyle = p; x.fillRect(0, 0, s, s);
+    }
+  });
+}
+function crystal(r) {
+  const s = r * 2.4;
+  return sheet(s, s, x => {
+    x.translate(s / 2, s / 2); x.strokeStyle = "rgba(244,249,255,.95)"; x.lineCap = "round"; x.lineWidth = Math.max(.9, r * .12);
+    for (let i = 0; i < 6; i++) {
+      x.rotate(Math.PI / 3); x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -r);
+      for (const [p, l] of [[.42, .34], [.7, .24]]) { x.moveTo(-l * r * .87, -(p + l * .5) * r); x.lineTo(0, -p * r); x.lineTo(l * r * .87, -(p + l * .5) * r); }
+      x.stroke();
+    }
+  });
+}
+let kinds;
+function newFlake(any) {
+  let q = R() * kinds.sum, i = 0; while ((q -= kinds[i].odds) > 0 && i < kinds.length - 1) i++;
+  const n = kinds[i];
+  return { n, pic: n.pics[R() * n.pics.length | 0], x: (R() * 1.2 - .1) * W, y: any ? R() * H : -40,
+           v: n.near * (52 + R() * 26) * k, p: R() * 6.28, s: .5 + R() * .8, r: (R() - .5) * 1.1 };
+}
+function setup() {
+  const keep = drift; D = Math.min(2, devicePixelRatio || 1); W = innerWidth; H = innerHeight;
+  cv.width = W * D; cv.height = H * D; k = Math.max(.75, Math.min(1.25, Math.min(W * 1.25, H) / 900));
+  kinds = [[1.5,15,.35],[2.4,13,.48],[3.4,9,.62],[4.6,5,.78]].map(([r, odds, near]) => ({ pics: [soft(r * k, .95)], odds, near }))
+    .concat([[3.4,7,.85],[4.7,5,1],[6.2,2.6,1.18]].map(([r, odds, near]) => ({ pics: Array.from({ length: 10 }, () => fluff(r * k)), odds, near })),
+            [{ pics: [crystal(7 * k)], odds: 1, near: .95, spin: 1 }, { pics: [crystal(10 * k)], odds: .5, near: 1.1, spin: 1 }],
+            [[13,1.3,1.7,.3],[22,.7,2.3,.2]].map(([r, odds, near, a]) => ({ pics: [soft(r * k, a)], odds, near, close: 1 })));
+  kinds.sum = kinds.reduce((a, b) => a + b.odds, 0);
+  flakes = Array.from({ length: Math.round(Math.min(420, W * H / 4200) * SNOW * (calm.matches ? .4 : 1)) }, () => newFlake(true));
+  // гирлянда
+  const spans = Math.max(2, Math.round(W / (330 * k))), n = Math.max(6, Math.round(W / (56 * k)));
+  const y = x => { const u = x * spans / W % 1; return (5 + 136 * u * (1 - u)) * k; };
+  wire = sheet(W, 50 * k, x => {
+    for (const [c, w] of [["#173d26", 3.4], ["#3f8c57", 1.3]]) { x.strokeStyle = c; x.lineWidth = w * k; x.beginPath(); for (let i = 0; i <= W; i += 3) i ? x.lineTo(i, y(i)) : x.moveTo(i, y(i)); x.stroke(); }
+  });
+  const s = 110 * k, art = (c, lit) => sheet(s, s, x => {
+    x.scale(k, k); x.translate(55, 34); const [r, gg, b] = c;
+    if (lit) { const q = x.createRadialGradient(0, 15, 0, 0, 15, 40); q.addColorStop(0, `rgba(${c},.6)`); q.addColorStop(.4, `rgba(${c},.2)`); q.addColorStop(1, `rgba(${c},0)`); x.fillStyle = q; x.fillRect(-55, -34, 110, 110); }
+    x.beginPath(); x.moveTo(0, 28); x.bezierCurveTo(-5, 24, -9, 18, -8, 12); x.bezierCurveTo(-7, 7, -4, 6, 0, 6); x.bezierCurveTo(4, 6, 7, 7, 8, 12); x.bezierCurveTo(9, 18, 5, 24, 0, 28);
+    const f = x.createRadialGradient(-1, 14, 0, 0, 15, 14);
+    if (lit) { f.addColorStop(0, "#fff"); f.addColorStop(.45, `rgb(${c.map(v => v + (255 - v) * .35)})`); f.addColorStop(1, `rgb(${c})`); }
+    else { f.addColorStop(0, `rgb(${c.map(v => v * .6 + 25)})`); f.addColorStop(1, `rgb(${c.map(v => v * .36)})`); }
+    x.fillStyle = f; x.fill(); x.fillStyle = "rgba(255,255,255,.55)"; x.beginPath(); x.ellipse(-3.4, 12, 1.4, 3.4, .25, 0, 7); x.fill();
+    x.fillStyle = "#1f4a30"; x.fillRect(-3.8, -1, 7.6, 8.4);
+  });
+  const pics = COLORS.map(c => [art(c, false), art(c, true)]);
+  bulbs = Array.from({ length: n }, (_, i) => { const x = (i + .5) * W / n; return { x: x - s / 2, y: y(x) - 34 * k, p: pics[i % 5], i }; });
+  // сугробы: форма постоянная, высота растёт
+  const f = keep ? keep.f : Array.from({ length: 16 }, () => R() * 6.28), N = Math.ceil(W / 3) + 2;
+  const curve = (o, a, b, c) => Array.from({ length: N }, (_, i) => { const u = i * 3 / Math.max(W, 900) * 6.28; return a + b * Math.sin(u * 1.4 + f[o]) + b * .6 * Math.sin(u * 3.3 + f[o + 1]) + c * Math.sin(u * 8.1 + f[o + 2]); });
+  drift = { f, rows: [curve(0, .72, .15, .03), curve(3, .5, .12, .03), curve(6, .27, .09, .02)], top: H * DRIFT_HEIGHT, N,
+            stars: Array.from({ length: Math.ceil(W / 26) }, () => ({ i: R() * N | 0, d: R(), p: R() * 6.28, s: .6 + R() })) };
+  const grain = sheet(160, 160, x => { for (let i = 0; i < 2600; i++) { x.fillStyle = R() < .5 ? "rgba(255,255,255,.16)" : "rgba(70,80,150,.09)"; x.fillRect(R() * 160, R() * 160, 1 + R(), 1); } });
+  drift.grain = grain; heap = document.createElement("canvas"); heap.width = W * D; heap.height = Math.ceil((drift.top * 1.05 + 8) * D); redraw = 0;
+}
+const grown = () => Math.pow(clamp(age / (DRIFT_MINUTES * 60)), .6);
+const tall = x => { const i = Math.max(0, Math.min(drift.N - 1, x / 3 | 0)); return drift.rows[0][i] * drift.top * grown(); };
+function pile() {
+  const x = heap.getContext("2d"), hh = heap.height / D, m = drift.top * grown();
+  x.setTransform(D, 0, 0, D, 0, 0); x.clearRect(0, 0, W, hh);
+  const tone = [["#c3cdf0", "#8f9bd0"], ["#d6def8", "#a7b2de"], ["#f1f5ff", "#c0cbee"]];
+  drift.rows.forEach((row, n) => {
+    const path = new Path2D(); path.moveTo(0, hh);
+    row.forEach((v, i) => path.lineTo(i * 3, hh - v * m)); path.lineTo(W + 6, hh); path.closePath();
+    const q = x.createLinearGradient(0, hh - Math.max(...row) * m, 0, hh); q.addColorStop(0, tone[n][0]); q.addColorStop(1, tone[n][1]);
+    x.save(); x.shadowColor = "rgba(52,50,120,.35)"; x.shadowBlur = 14 * D; x.shadowOffsetY = -2 * D; x.fillStyle = q; x.fill(path); x.restore();
+    x.save(); x.clip(path); x.fillStyle = x.createPattern(drift.grain, "repeat"); x.scale(1 / D, 1 / D); x.fillRect(0, 0, W * D, hh * D); x.scale(D, D);
+    x.strokeStyle = "rgba(255,255,255,.75)"; x.lineWidth = 3 * k; x.beginPath(); row.forEach((v, i) => i ? x.lineTo(i * 3, hh - v * m) : x.moveTo(0, hh - v * m)); x.stroke(); x.restore();
+  });
+}
+function lamp(i, t) {            // режимы гирлянды сменяют друг друга
+  const m = (t / 12 | 0) % 3, e = clamp(Math.min(t % 12, 12 - t % 12) / .8);
+  const v = m == 0 ? .5 + .5 * Math.sin(t * 2.6 - i * .75) : m == 1 ? .5 + 1.4 * Math.sin(t * 2.2 + (i % 2) * Math.PI) : .62 + .3 * Math.sin(t * 1.9 + i * 2.4) + .2 * Math.sin(t * 3.1 + i * 5.1);
+  return clamp(v) * e + .6 * (1 - e);
+}
+function draw(now) {
+  const dt = Math.min(.1, (now - last) / 1000), t = (now - t0) / 1000; last = now; age += dt;
+  const slow = calm.matches ? .35 : 1, wind = 15 * (1 + 1.1 * Math.sin(t * .13) + .8 * Math.sin(t * .31 + 2) + .4 * Math.sin(t * .83 + 1)) * slow;
+  g.setTransform(D, 0, 0, D, 0, 0); g.clearRect(0, 0, W, H);
+  const put = f => {
+    const c = f.pic;
+    if (f.n.spin) { g.save(); g.translate(f.x, f.y); g.rotate(t * f.r + f.p); g.drawImage(c, -c.w / 2, -c.h / 2, c.w, c.h); g.restore(); }
+    else g.drawImage(c, f.x - c.w / 2, f.y - c.h / 2, c.w, c.h);
+  };
+  flakes.forEach((f, i) => {
+    f.y += f.v * dt * slow; f.x += (Math.sin(t * f.s + f.p) * 17 + wind * f.n.near) * k * dt;
+    if (f.y > H - (f.n.close ? 0 : tall(f.x)) + 4) f = flakes[i] = newFlake(); else if (f.x > W * 1.1) f.x = -W * .1; else if (f.x < -W * .1) f.x = W * 1.1;
+    if (!f.n.close) put(f);
+  });
+  if (now >= redraw) { redraw = now + 700; pile(); }
+  g.drawImage(heap, 0, H - heap.height / D, W, heap.height / D);
+  for (const s of drift.stars) {
+    const a = (Math.sin(t * s.s + s.p) - .8) * 5, h = drift.rows[0][s.i] * drift.top * grown();
+    if (a > 0 && h > 10) { const x = s.i * 3, y = H - h + 4 + s.d * (h - 8), r = 4.5 * k; g.globalAlpha = a; g.fillStyle = "#fff"; g.beginPath(); g.moveTo(x, y - r); g.quadraticCurveTo(x, y, x + r, y); g.quadraticCurveTo(x, y, x, y + r); g.quadraticCurveTo(x, y, x - r, y); g.quadraticCurveTo(x, y, x, y - r); g.fill(); }
+  }
+  g.globalAlpha = 1; for (const f of flakes) if (f.n.close) put(f);
+  g.drawImage(wire, 0, 0, W, 50 * k);
+  for (const b of bulbs) { const c = b.p[0]; g.drawImage(c, b.x, b.y, c.w, c.h); g.globalAlpha = calm.matches ? .8 : lamp(b.i, t); g.drawImage(b.p[1], b.x, b.y, c.w, c.h); g.globalAlpha = 1; }
+  requestAnimationFrame(draw);
+}
+let wait; addEventListener("resize", () => { clearTimeout(wait); wait = setTimeout(setup, 120); });
+const how = document.getElementById("how");
+document.getElementById("help").onclick = () => how.showModal();
+document.getElementById("close").onclick = () => how.close();
+how.addEventListener("click", e => { if (e.target === how) how.close(); });
+setup(); requestAnimationFrame(draw);
+</script>
+</body>
+</html>
