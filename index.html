@@ -28,8 +28,8 @@ a:focus-visible,button:focus-visible{outline:3px solid #fff;outline-offset:4px;b
 .links{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 24px;margin-top:14px}
 .links a,.links button{min-height:44px;display:inline-flex;align-items:center;background:none;border:0;padding:0;color:var(--snow);font:inherit;cursor:pointer;text-shadow:inherit;text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px;text-decoration-color:rgba(255,198,92,.8)}
 .links a:hover,.links button:hover{color:var(--lamp)}
-.phone{display:none}
-@media (pointer:coarse) and (max-width:900px){.pc,.links .pc{display:none}.phone{display:inline-flex}p.phone{display:block}}
+html.is-android .pc:not(.android),html.is-ios .pc,html.is-pc .android:not(.pc),html.is-ios .android,html:not(.is-ios) .ios{display:none!important}
+.btn.ios{margin-top:26px}
 dialog{border:0;border-radius:24px;padding:28px 30px;max-width:min(560px,calc(100vw - 32px));max-height:calc(100dvh - 40px);overflow:auto;background:#f3f6ff;color:#241d4d;text-align:left}
 dialog::backdrop{background:rgba(16,11,44,.72)}
 dialog h2{font:800 23px/1.2 Unbounded,Nunito,sans-serif;margin:0 0 14px}
@@ -37,30 +37,45 @@ dialog ol{margin:0 0 16px;padding-left:22px}dialog li{margin:7px 0}
 kbd{background:#fff;border:1px solid #b9c1e6;border-bottom-width:3px;border-radius:7px;padding:1px 8px;font:800 15px Nunito,sans-serif}
 dialog button{min-height:46px;border:0;border-radius:999px;padding:0 24px;background:#3a2f7d;color:#fff;font:800 16px Nunito,sans-serif;cursor:pointer}
 </style>
+<script>
+const ua = navigator.userAgent, touchMac = /Macintosh/.test(ua) && navigator.maxTouchPoints > 1;
+document.documentElement.className = /Android/i.test(ua) ? "is-android" : /iPhone|iPad|iPod/.test(ua) || touchMac ? "is-ios" : "is-pc";
+</script>
 </head>
 <body>
 <main>
-  <h1>Снег и гирлянда на твоём рабочем столе</h1>
-  <p class="lead">Снег идёт под окнами программ и ничего не закрывает. Сугробы растут, пока открыт рабочий стол. А в приложении над деревней взлетает салют.</p>
-  <a class="btn pc" href="ZimniyStol.exe" download>Скачать для Windows</a>
-  <a class="btn phone" href="derevnya-telefon.jpg" download>Скачать обои для телефона</a>
+  <h1><span class="pc">Снег и гирлянда на твоём рабочем столе</span><span class="android">Снег и гирлянда на твоём телефоне</span><span class="ios">Зимняя деревня на твоём телефоне</span></h1>
+  <p class="lead pc">Снег идёт под окнами программ и ничего не закрывает. Сугробы растут, пока открыт рабочий стол. А в приложении над деревней взлетает салют.</p>
+  <p class="lead android">Живые обои: идёт снег, мигает гирлянда, снизу растут сугробы. А нажмёшь на небо в приложении, и взлетит салют.</p>
+  <a class="btn pc" href="ZimniyStol.exe" download data-guide>Скачать для Windows</a>
+  <a class="btn android" href="ZimnyayaDerevnya.apk" download data-guide>Скачать на Android</a>
+  <a class="btn ios" href="derevnya-telefon.jpg" download>Скачать обои для iPhone</a>
   <p class="size pc">Бесплатно, 18 МБ, Windows 10 и 11</p>
-  <p class="size phone">Программа со снегом и салютом есть только для компьютера</p>
+  <p class="size android">Живые обои, бесплатно, меньше 1 МБ, Android 5 и новее</p>
+  <p class="size ios">На iPhone работает только картинка. Снег и салют есть для Android и Windows</p>
   <div class="links">
-    <button type="button" id="help">Как включить салют и вернуть обои</button>
-    <a class="pc" href="derevnya-komputer.jpg" download>Обои для компьютера</a>
-    <a class="pc" href="derevnya-telefon.jpg" download>Обои для телефона</a>
+    <button type="button" class="pc android" id="help">Как включить салют</button>
+    <a class="pc" href="ZimnyayaDerevnya.apk" download>Версия для Android</a>
+    <a class="android" href="derevnya-telefon.jpg" download>Просто картинка</a>
   </div>
 </main>
 <canvas id="zima" aria-hidden="true"></canvas>
 <dialog id="how" aria-labelledby="howt">
-  <h2 id="howt">Как всё включить и вернуть обратно</h2>
-  <ol>
-    <li>Скачай программу на компьютер и открой её двойным щелчком.</li>
-    <li>Windows может предупредить о неизвестном издателе: у программы нет платной подписи. Если доверяешь ей, нажми «Подробнее», потом «Выполнить в любом случае».</li>
-    <li>Программа спросит, поставить ли картинку с деревней и включаться ли вместе с Windows. Можно отказаться. Твои прежние обои она запомнит.</li>
-    <li>Нажми <kbd>Ctrl</kbd> + <kbd>1</kbd> + <kbd>2</kbd>, и взлетит салют. Иногда он взлетает и сам: чем ближе Новый год, тем чаще.</li>
+  <h2 id="howt">Как включить салют</h2>
+  <ol class="pc">
+    <li>Дождись, пока файл скачается. Если браузер спросит, что с ним делать, нажми стрелку загрузок справа вверху и выбери «Сохранить».</li>
+    <li>Открой файл <b>один раз</b> и подожди до 20 секунд.</li>
+    <li>Windows и браузер могут предупредить о неизвестном издателе: у программы нет платной подписи. Если доверяешь ей, нажми «Подробнее», потом «Выполнить в любом случае».</li>
+    <li>Программа спросит, поставить ли картинку с деревней и включаться ли вместе с Windows. Прежние обои она запомнит.</li>
+    <li>Нажми <kbd>Ctrl</kbd> + <kbd>1</kbd> + <kbd>2</kbd>, и взлетит салют. Иногда он взлетает и сам.</li>
     <li>Чтобы вернуть свои обои или выключить снег, нажми на значок со снежинкой возле часов.</li>
+  </ol>
+  <ol class="android">
+    <li>Дождись, пока файл скачается, и открой его.</li>
+    <li>Телефон спросит, можно ли ставить приложения из браузера: оно не из Google Play. Если доверяешь ему, разреши и вернись назад.</li>
+    <li>Нажми «Установить», потом «Открыть».</li>
+    <li>Нажми на небо, и взлетит салют. Кнопка «Поставить живые обои» перенесёт деревню на главный экран.</li>
+    <li>Чтобы вернуть свои обои, выбери их в настройках телефона. Разрешение для браузера потом можно выключить.</li>
   </ol>
   <button type="button" id="close">Понятно</button>
 </dialog>
@@ -201,6 +216,7 @@ function draw(now) {
 let wait; addEventListener("resize", () => { clearTimeout(wait); wait = setTimeout(setup, 120); });
 const how = document.getElementById("how");
 document.getElementById("help").onclick = () => how.showModal();
+document.querySelectorAll("[data-guide]").forEach(a => a.addEventListener("click", () => setTimeout(() => how.open || how.showModal(), 600)));
 document.getElementById("close").onclick = () => how.close();
 how.addEventListener("click", e => { if (e.target === how) how.close(); });
 setup(); requestAnimationFrame(draw);
